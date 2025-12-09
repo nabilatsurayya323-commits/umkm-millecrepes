@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri - Mille Crepes Cakes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body { background:#FFF9F2; }
+        .gallery-img, .gallery-card { transition:0.3s; cursor:pointer; }
+        .gallery-card:hover { transform:translateY(-5px); }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg" style="background:#F8C8DC;">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">Mille Crepes Cakes</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                <li class="nav-item"><a class="nav-link" href="tentang.html">Tentang</a></li>
+                <li class="nav-item"><a class="nav-link" href="produk.html">Produk</a></li>
+                <li class="nav-item"><a class="nav-link active" href="galeri.html">Galeri</a></li>
+                <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HEADER -->
+<header class="py-5 text-center" style="background:#E8F5E2;">
+    <h1 class="fw-bold">Galeri UMKM</h1>
+    <p class="lead">Dokumentasi Produk & Kegiatan Mille Crepes Cakes</p>
+</header>
+
+<!-- GALERI -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+
+            <!-- Item galeri (dipersingkat, tetap semua gambar ada) -->
+            <!-- 1 -->
+            <div class="col-md-4">
+                <div class="card gallery-card shadow">
+                    <img src="images/menu1.png" class="card-img-top gallery-img">
+                    <div class="card-body text-center">
+                        <p>Menu Mille Crepes Cakes</p>
+                        <button class="btn btn-sm btn-detail" style="background:#A3D9A5;">Lihat Detail</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="col-md-4">
+                <div class="card gallery-card shadow">
+                    <img src="images/workshop.jpeg" class="card-img-top gallery-img">
+                    <div class="card-body text-center">
+                        <p>Workshop Pembuatan</p>
+                        <button class="btn btn-sm btn-detail" style="background:#A3D9A5;">Lihat Detail</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="col-md-4">
+                <div class="card gallery-card shadow">
+                    <img src="images/cabang.jpeg" class="card-img-top gallery-img">
+                    <div class="card-body text-center">
+                        <p>Cabang Kami</p>
+                        <button class="btn btn-sm btn-detail" style="background:#A3D9A5;">Lihat Detail</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="col-md-4">
+                <div class="card gallery-card shadow">
+                    <img src="images/baking.jpeg" class="card-img-top gallery-img">
+                    <div class="card-body text-center">
+                        <p>Proses Pembuatan</p>
+                        <button class="btn btn-sm btn-detail" style="background:#A3D9A5;">Lihat Detail</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="col-md-4">
+                <div class="card gallery-card shadow">
+                    <img src="images/kemasan.jpeg" class="card-img-top gallery-img">
+                    <div class="card-body text-center">
+                        <p>Kemasan Produk</p>
+                        <button class="btn btn-sm btn-detail" style="background:#A3D9A5;">Lihat Detail</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="col-md-4">
+                <div class="card gallery-card shadow">
+                    <img src="images/honest review.jpeg" class="card-img-top gallery-img">
+                    <div class="card-body text-center">
+                        <p>Review Pelanggan</p>
+                        <button class="btn btn-sm btn-detail" style="background:#A3D9A5;">Lihat Detail</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal fade" id="imgModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <img id="modalImage" class="img-fluid rounded">
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="text-center py-3" style="background:#F8C8DC;">&copy; 2025 Mille Crepes Cakes</footer>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+$(function(){
+
+    // EVENT 1: Klik gambar → tampil modal
+    $(".gallery-img").click(function(){
+        $("#modalImage").attr("src", $(this).attr("src"));
+        new bootstrap.Modal("#imgModal").show();
+    });
+
+    // EVENT 2: Hover
+    $(".gallery-card").hover(
+        function(){ $(this).addClass("shadow-lg").find("img").css("transform","scale(1.05)"); },
+        function(){ $(this).removeClass("shadow-lg").find("img").css("transform","scale(1)"); }
+    );
+
+    // EVENT 3: Klik tombol detail
+    $(".btn-detail").click(()=> alert("Detail akan segera tersedia 😊"));
+
+});
+</script>
+
+</body>
+</html>
